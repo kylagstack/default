@@ -26,3 +26,5 @@ When the user says they've updated an MCP token (e.g. for North Fork, Outlier, o
   `list_asset_docs_in_asset_folder` (assetFolderId; lists only docs filed directly in that folder, not child folders),
   `list_wells`, `get_full_asset_doc_content`, `asset_doc_text_search`.
   - To count docs under a path: `list_asset_folders` with that partialFolderPath (only folders that contain docs are returned by default) and sum `DocumentCount`. Deleted docs aren't returned.
+- Only wells with a surface location can hold docs. When matching folders/docs to wells, ignore wells whose
+  `SurfaceLocation` is null (e.g. "WPM (TRACT % ONLY)" or COA records); they aren't valid mapping targets.
